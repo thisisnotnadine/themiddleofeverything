@@ -1,0 +1,87 @@
+@font-face {
+  font-family: "Authentic Sans";
+  src: url("./fonts/AUTHENTICSans-Condensed-60.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #3e2723;
+  color: #F4c9d6;
+  font-family: "Authentic Sans", system-ui, sans-serif;
+}
+
+/* Split grid — no borders */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Make panes a positioning context and fill the text area */
+.pane { position: relative; overflow: hidden; }
+
+.text {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+/* words are absolutely positioned and centered on their own point */
+.w {
+  position: absolute;
+  left: 0; top: 0;
+  transform: translate(-50%, -50%);   /* same before & after */
+  opacity: 0;
+  transition: opacity .18s ease;      /* no movement on reveal */
+  /* tighter inline spacing if you ever switch back to inline flow */
+  margin: 0 .06em;                     /* was .22em */
+  padding: 0;                          /* remove padding boxiness */
+}
+
+/* reveal: opacity only (no translate/scale change) */
+.w.show { opacity: 1; }
+
+/* optional: if you still want a tiny “playing” nudge, don't change translate */
+.w.playing { transform: translate(-50%, -50%) scale(1.02); }
+
+
+/* Hover + “playing” behaviors remain optional */
+.w:hover { font-style: italic; }
+.w.playing { transform: translateY(-1px) scale(1.03); }
+
+
+/* Bottom-right controls (fixed) */
+.br-controls {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: min(90vw, 520px);
+  z-index: 500;
+}
+
+.br-controls button {
+  padding: 6px 12px;
+  cursor: pointer;
+  background: none;        /* optional: remove background box */
+  color: #F4c9d6;
+  border: none;            /* remove border if you want a cleaner look */
+  font: inherit;
+  transition: font-style 0.2s ease;
+}
+
+/* italicize on hover */
+.br-controls button:hover {
+  font-style: italic;
+}
+
+/* Responsive: stack panes on small screens */
+@media (max-width: 880px) {
+  .split { grid-template-columns: 1fr; }
+}
